@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Ride-Share &amp; Cab Platform: Government Permissions Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0b0b0c',
+            panel: '#141416',
+            card: '#1a1a1e',
+            cardHover: '#202026',
+            borderSubtle: '#27272d',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0b0c;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Smooth transitions for interactive blocks and filter dimming */
+    .compliance-block {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .compliance-block:hover {
+      transform: translateY(-2px);
+    }
+
+    .compliance-block.is-selected {
+      border-color: #3b82f6;
+      background-color: #161d2b;
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 10px 28px -8px rgba(37, 99, 235, 0.35);
+    }
+
+    .compliance-block.is-dimmed {
+      opacity: 0.26;
+      filter: grayscale(40%);
+    }
+
+    .compliance-block.is-dimmed:hover {
+      opacity: 0.65;
+    }
+
+    /* Subtle scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .inspector-animate {
+      animation: fadeSlide 0.24s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- TOP CONTAINER: HEADER + MODE FILTER + 4-STAGE INTERACTIVE FLOW GRAPH -->
+    <section class="bg-[#141416] border border-[#27272d] rounded-3xl p-5 sm:p-7 shadow-2xl">
+      <!-- Header Row -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-6 border-b border-[#242429]">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1d1d22] border border-[#2c2c34] text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            India Regulatory Architecture • AP / TS &amp; Pan-India
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white">
+            Government Permissions &amp; Legal Blueprint (India)
+          </h1>
+          <p class="text-sm text-zinc-400 mt-1.5 max-w-2xl">
+            Click any compliance block below to inspect what it is, step-by-step application process, portals, costs, and timelines.
+          </p>
+        </div>
+
+        <!-- Mode Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Compliance Mode Filter">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-blue-600/20 border-blue-500/70 text-blue-200"
+          >
+            All Permissions
+          </button>
+          <button
+            type="button"
+            data-filter="carpool"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-[#1a1a1e] border-[#2b2b33] text-zinc-300 hover:border-zinc-500"
+          >
+            Personal Carpool (White-Board)
+          </button>
+          <button
+            type="button"
+            data-filter="cab"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-[#1a1a1e] border-[#2b2b33] text-zinc-300 hover:border-zinc-500"
+          >
+            Commercial Cab (Yellow-Board)
+          </button>
+          <button
+            type="button"
+            data-filter="payments"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-[#1a1a1e] border-[#2b2b33] text-zinc-300 hover:border-zinc-500"
+          >
+            Payments &amp; Tech
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-STAGE INTERACTIVE FLOW GRAPH -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-4 lg:gap-2.5 items-stretch">
+
+        <!-- STAGE 1: BUSINESS & TAX SETUP -->
+        <div class="bg-[#0e0e10] border border-[#232329] rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Stage 1</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">Mandatory First</span>
+          </div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3.5">
+            Business &amp; Tax Setup
+          </h2>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-between">
+            <!-- Block 1A -->
+            <button
+              type="button"
+              data-block="1A"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-300 shrink-0">
+                  <!-- Building SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">1A</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">Company Registration</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">Pvt Ltd / LLP — MCA Portal</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">All Modes</span>
+              </div>
+            </button>
+
+            <!-- Downward intra-stage connector -->
+            <div class="flex justify-center text-zinc-600 py-0.5" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- Block 1B -->
+            <button
+              type="button"
+              data-block="1B"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-300 shrink-0">
+                  <!-- Receipt SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">1B</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">GST Registration</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">Sec 9(5) E-Commerce — GST Portal</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">All Modes</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arrow 1 -> 2 -->
+        <div class="flex items-center justify-center text-blue-400/70 py-1 lg:py-0" aria-hidden="true">
+          <svg class="w-5 h-5 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+
+        <!-- STAGE 2: TRANSPORT & RTO LICENSES -->
+        <div class="bg-[#0e0e10] border border-[#232329] rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Stage 2</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Core Gate</span>
+          </div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3.5">
+            Transport &amp; RTO Licenses
+          </h2>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-between">
+            <!-- Block 2A (Selected by Default) -->
+            <button
+              type="button"
+              data-block="2A"
+              class="compliance-block is-selected w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+                  <!-- Shield / License SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-blue-300">2A</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">State Aggregator License</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">MVAG — AP / TS Transport (STA/RTA)</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20">Commercial Cabs</span>
+              </div>
+            </button>
+
+            <!-- Downward intra-stage connector -->
+            <div class="flex justify-center text-zinc-600 py-0.5" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- Block 2B -->
+            <button
+              type="button"
+              data-block="2B"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+                  <!-- Split Arrows SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">2B</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">White vs. Yellow Board Split</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">Carpool Cost-Cap vs. Cab Permit</p>
+              <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20">Carpool</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20">Cab</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arrow 2 -> 3 -->
+        <div class="flex items-center justify-center text-blue-400/70 py-1 lg:py-0" aria-hidden="true">
+          <svg class="w-5 h-5 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+
+        <!-- STAGE 3: PAYMENTS, ESCROW & TELECOM -->
+        <div class="bg-[#0e0e10] border border-[#232329] rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Stage 3</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Fintech &amp; SMS</span>
+          </div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3.5">
+            Payments, Escrow &amp; Telecom
+          </h2>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-between">
+            <!-- Block 3A -->
+            <button
+              type="button"
+              data-block="3A"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0">
+                  <!-- Bank / Lock SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">3A</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">RBI-Compliant Escrow</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">Razorpay Route / Cashfree (No Self-Escrow)</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Payments &amp; Tech</span>
+              </div>
+            </button>
+
+            <!-- Downward intra-stage connector -->
+            <div class="flex justify-center text-zinc-600 py-0.5" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- Block 3B -->
+            <button
+              type="button"
+              data-block="3B"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0">
+                  <!-- Chat / OTP SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">3B</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">TRAI DLT Registration</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">Mandatory for OTP &amp; Booking SMS</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Payments &amp; Tech</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arrow 3 -> 4 -->
+        <div class="flex items-center justify-center text-blue-400/70 py-1 lg:py-0" aria-hidden="true">
+          <svg class="w-5 h-5 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+
+        <!-- STAGE 4: SAFETY, DATA & LAUNCH -->
+        <div class="bg-[#0e0e10] border border-[#232329] rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Stage 4</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">Trust &amp; Go-Live</span>
+          </div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3.5">
+            Safety, Data &amp; Launch
+          </h2>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-between">
+            <!-- Block 4A -->
+            <button
+              type="button"
+              data-block="4A"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-300 shrink-0">
+                  <!-- Alert / SOS SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">4A</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">Safety &amp; SOS Compliance</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">24x7 Control Room &amp; Driver Verification</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-500/20">All Modes</span>
+              </div>
+            </button>
+
+            <!-- Downward intra-stage connector -->
+            <div class="flex justify-center text-zinc-600 py-0.5" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- Block 4B -->
+            <button
+              type="button"
+              data-block="4B"
+              class="compliance-block w-full text-left bg-[#16161a] border border-[#282830] hover:border-zinc-500 rounded-xl p-3.5 cursor-pointer"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+                  <!-- Document Check SVG -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">4B</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white mt-2.5 leading-snug">DPDP Act 2023 &amp; Terms</h3>
+              <p class="text-[11px] text-zinc-400 mt-1">KYC Privacy, Grievance Officer, DPIIT</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20">Payments &amp; Tech</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM DETAILED INSPECTOR PANEL -->
+    <section id="inspector-panel" class="bg-[#141416] border border-[#27272d] rounded-3xl p-5 sm:p-7 shadow-2xl">
+      <!-- Dynamic Content Injected by JS -->
+    </section>
+
+    <!-- COMPACT LAUNCH LEGAL ROADMAP TIMELINE BAR -->
+    <section class="bg-[#141416] border border-[#27272d] rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="shrink-0">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-blue-400">Launch Legal Roadmap</span>
+          <h3 class="text-sm font-semibold text-white">Recommended Execution Order</h3>
+        </div>
+
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
+          <div class="bg-[#1a1a1e] border border-[#2a2a32] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono text-blue-300 uppercase">Week 1</p>
+              <p class="text-xs font-medium text-zinc-200 mt-0.5">Pvt Ltd / LLP + Bank A/C</p>
+            </div>
+            <span class="text-zinc-600 hidden sm:inline font-mono text-xs">&rarr;</span>
+          </div>
+
+          <div class="bg-[#1a1a1e] border border-[#2a2a32] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono text-emerald-300 uppercase">Week 2</p>
+              <p class="text-xs font-medium text-zinc-200 mt-0.5">GST + Razorpay Route + DLT</p>
+            </div>
+            <span class="text-zinc-600 hidden sm:inline font-mono text-xs">&rarr;</span>
+          </div>
+
+          <div class="bg-[#1a1a1e] border border-[#2a2a32] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono text-amber-300 uppercase">Week 3–6</p>
+              <p class="text-xs font-medium text-zinc-200 mt-0.5">State MVAG + DPDP + SOS</p>
+            </div>
+            <span class="text-zinc-600 hidden sm:inline font-mono text-xs">&rarr;</span>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <div>
+              <p class="text-[10px] font-mono text-emerald-300 uppercase">Go Live</p>
+              <p class="text-xs font-semibold text-white mt-0.5">Legal Carpool + Cab Launch</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Complete dataset for all 8 compliance blocks across the 4 stages
+    const complianceData = {
+      '1A': {
+        id: '1A',
+        stage: 'Stage 1 • Business & Tax Setup',
+        title: 'Company Registration (Pvt Ltd / LLP)',
+        badge: 'Mandatory for All',
+        badgeColor: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+        summary: 'Legal corporate entity required to open a current bank account, onboard Razorpay/Cashfree, and apply for State Transport Aggregator licenses.',
+        tags: ['all', 'carpool', 'cab', 'payments'],
+        whatWhy: {
+          explanation: 'In India, you cannot legally run a multi-driver ride-sharing platform or hold passenger escrow funds under a personal savings account. Registering a Private Limited (Pvt Ltd) company or LLP gives your platform a separate legal identity, protects your personal assets from accident/dispute liability, and is a strict prerequisite for MVAG Transport Licenses and Startup India (DPIIT).',
+          risk: 'Operating without a registered entity will get your Payment Gateway rejected, block TRAI DLT OTP approval, and expose you personally to legal/tax penalties.'
+        },
+        howToApply: [
+          'Obtain Digital Signature Certificates (DSC) and Director Identification Numbers (DIN) for founders.',
+          'Reserve your unique platform name via SPICe+ Part A on the MCA Portal (mca.gov.in).',
+          'File SPICe+ Part B with MOA (Memorandum of Association — include "ride-sharing, mobility aggregator, and software services"), AOA, PAN, and TAN.',
+          'Receive your Certificate of Incorporation (COI) and open a corporate Current Bank Account.'
+        ],
+        portals: ['mca.gov.in'],
+        cost: '₹7,000 – ₹15,000 (Govt + CA fees)',
+        timeline: '7 – 12 working days',
+        documents: [
+          'Founders PAN Card & Aadhaar Card',
+          'Passport-size photos & Bank Statement (address proof)',
+          'Registered Office Address Proof (Electricity bill + NOC from owner / Rent Agreement)'
+        ]
+      },
+      '1B': {
+        id: '1B',
+        stage: 'Stage 1 • Business & Tax Setup',
+        title: 'GST Registration (Sec 9(5) E-Commerce)',
+        badge: 'Mandatory for All',
+        badgeColor: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+        summary: 'E-Commerce Operator (ECO) GST registration is mandatory from Day 1 for passenger transport platforms — there is no ₹20L/₹40L exemption.',
+        tags: ['all', 'carpool', 'cab', 'payments'],
+        whatWhy: {
+          explanation: 'Under Section 9(5) of the CGST Act, online passenger transport platforms (like Uber, Ola, Rapido, and shared cab apps) are treated as E-Commerce Operators. You must collect and remit GST (typically 5% without ITC on cab fares, and 18% on platform convenience fees) directly to the government even if individual cab drivers do not have GST numbers.',
+          risk: 'Operating without GST as an E-Commerce Operator triggers heavy back-tax notices, 100% penalty on unpaid tax, and payment gateway account freezes.'
+        },
+        howToApply: [
+          'Visit the official GST Portal (gst.gov.in) and click Services → Registration → New Registration.',
+          'Select "Taxpayer" and also check "E-Commerce Operator (TCS / Sec 9(5))" if applicable with your CA.',
+          'Verify mobile & email via OTP to generate a Temporary Reference Number (TRN).',
+          'Upload COI, PAN, office proof, and complete Aadhaar Authentication for faster approval.'
+        ],
+        portals: ['gst.gov.in'],
+        cost: '₹0 Govt fee (₹1,500 – ₹3,000 CA filing)',
+        timeline: '3 – 7 working days',
+        documents: [
+          'Certificate of Incorporation (COI) & Company PAN',
+          'Board Resolution / Authorization Letter',
+          'Office Electricity Bill / Rent Agreement + Cancelled Cheque'
+        ]
+      },
+      '2A': {
+        id: '2A',
+        stage: 'Stage 2 • Transport & RTO Licenses',
+        title: 'State Aggregator License (MVAG)',
+        badge: 'Mandatory for Cabs',
+        badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        summary: 'Permission from the State Transport Authority (AP / TS STA/RTA) under the Motor Vehicle Aggregator Guidelines to legally operate commercial cab-sharing.',
+        tags: ['all', 'cab'],
+        whatWhy: {
+          explanation: 'Under the Motor Vehicles (Amendment) Act, 2019 and MoRTH Aggregator Guidelines, any digital platform that connects passengers with commercial yellow-board cabs for a commission must hold a State Aggregator License. Since your route covers Bhimavaram (AP) to Hyderabad (TS), you must comply with AP Transport Dept and Telangana RTA rules before scaling commercial cabs.',
+          risk: 'RTO enforcement squads can seize partner cabs, fine drivers ₹10,000+, and issue a takedown/blocking order against your app if you operate commercial cabs without an aggregator license.'
+        },
+        howToApply: [
+          'Check your state\'s latest Aggregator Rules on the AP Transport Portal (aptransport.org) and Telangana Transport Portal (transport.telangana.gov.in).',
+          'Prepare your App Compliance Dossier: live GPS tracking proof, SOS panic button, 24x7 support helpline, and driver KYC workflow.',
+          'Submit Form-I (Application for Grant of Aggregator License) to the State Transport Authority (STA) along with the prescribed license fee and security deposit.',
+          'Complete STA technical inspection of your admin SOS dashboard and receive your 5-year Aggregator License.'
+        ],
+        portals: ['aptransport.org', 'transport.telangana.gov.in', 'parivahan.gov.in'],
+        cost: '₹1L – ₹5L License Fee + Security Deposit (varies by state & fleet size)',
+        timeline: '30 – 60 days',
+        documents: [
+          'Pvt Ltd / LLP COI & GST Certificate',
+          'Proof of Local Office in State & 24x7 Control Room Setup',
+          'App Technical Architecture (GPS, SOS, Driver KYC, Fare Cap Logic)'
+        ]
+      },
+      '2B': {
+        id: '2B',
+        stage: 'Stage 2 • Transport & RTO Licenses',
+        title: 'White-Board vs. Yellow-Board Legal Split',
+        badge: 'Critical App Rule',
+        badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        summary: 'Strict database & UI separation between non-commercial private carpooling (cost-sharing cap) and commercial yellow-board cabs (for-profit permit).',
+        tags: ['all', 'carpool', 'cab'],
+        whatWhy: {
+          explanation: 'Indian Motor Vehicles law strictly prohibits White-Board (private) vehicles from operating as commercial taxis for profit. However, genuine non-commercial carpooling (where a car owner already traveling from Bhimavaram to Hyderabad splits fuel/toll costs) is permitted if you enforce a strict per-km cost cap and daily trip limit (e.g., max 2–4 rides/day). Yellow-Board cabs can legally charge commercial fares.',
+          risk: 'Allowing White-Board cars to run as full-time commercial taxis can lead to immediate state bans (as happened to bike-taxi/carpool apps in some Indian states) and voided vehicle insurance.'
+        },
+        howToApply: [
+          'Verify every vehicle RC via Parivahan / Surepass / Cashfree API to automatically detect "Private (White)" vs. "Transport/Commercial (Yellow)" class.',
+          'For Personal Carpool (White-Board): Hard-code a system per-km fare cap (fuel + toll split only) and limit drivers to non-commercial trip frequency.',
+          'For Cab Service (Yellow-Board): Require Commercial DL (Transport Badge), All-India / State Tourist Permit, Commercial Insurance, and Fitness Certificate.',
+          'Clearly display "Private Carpool (Cost-Share)" vs. "Commercial Cab" badges on search cards and invoices.'
+        ],
+        portals: ['parivahan.gov.in'],
+        cost: '₹0 Govt fee (₹2–₹5 per RC/DL API check)',
+        timeline: 'Built directly into your backend logic',
+        documents: [
+          'White-Board: Private RC, Private DL, Active Insurance',
+          'Yellow-Board: Commercial RC, Transport DL Badge, State/National Permit, Fitness Certificate'
+        ]
+      },
+      '3A': {
+        id: '3A',
+        stage: 'Stage 3 • Payments, Escrow & Telecom',
+        title: 'RBI-Compliant Escrow (Razorpay Route / Cashfree)',
+        badge: 'Mandatory for Escrow',
+        badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        summary: 'Use an RBI-authorized Payment Aggregator\'s split-settlement nodal account to hold passenger fares until dual-arrival completion.',
+        tags: ['all', 'carpool', 'cab', 'payments'],
+        whatWhy: {
+          explanation: 'Your app collects upfront payment from passengers and releases it to the driver only after Start OTP + Dual "Arrived" confirmation. Under RBI Payment Aggregator (PA) guidelines, a startup cannot legally hold third-party customer money in its own regular bank account as an unregulated escrow. Using Razorpay Route or Cashfree Easy Split keeps funds in an RBI-regulated Nodal/Escrow account.',
+          risk: 'Holding passenger money in your own current account violates RBI Payment & Settlement Systems Act and can lead to bank account freezing and FEMA/RBI notices.'
+        },
+        howToApply: [
+          'Sign up for a business account on Razorpay (razorpay.com) or Cashfree (cashfree.com) using your Pvt Ltd/LLP COI and GST.',
+          'Complete Business KYC and submit your website URL with live Privacy Policy, Refund Policy, and Terms of Service.',
+          'Request activation of "Razorpay Route" (or "Cashfree Easy Split") for Marketplace Split & On-Hold Settlements.',
+          'Use Linked Accounts API to onboard drivers with their Bank/UPI details, hold funds on booking, and trigger transfer API only when passengerArrived && driverArrived === true.'
+        ],
+        portals: ['razorpay.com', 'cashfree.com'],
+        cost: '₹0 setup fee • ~2% + GST on Cards/Netbanking • 0% on standard UPI',
+        timeline: '3 – 7 working days',
+        documents: [
+          'Company PAN, COI & GST Certificate',
+          'Current Bank Account Cancelled Cheque',
+          'Live Website with Terms, Privacy & Cancellation/Refund Policies'
+        ]
+      },
+      '3B': {
+        id: '3B',
+        stage: 'Stage 3 • Payments, Escrow & Telecom',
+        title: 'TRAI DLT Registration (SMS & OTP)',
+        badge: 'Mandatory for OTP',
+        badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        summary: 'Telecom Regulatory Authority of India (TRAI) approval required to send Login OTPs, 4-Digit Boarding OTPs, and SOS SMS alerts in India.',
+        tags: ['all', 'carpool', 'cab', 'payments'],
+        whatWhy: {
+          explanation: 'In India, telecom operators (Jio, Airtel, Vi, BSNL) automatically block all automated SMS (including Login OTPs and 4-Digit Start OTPs) unless your company is registered as a Principal Entity on a TRAI DLT portal and every SMS template is pre-approved.',
+          risk: 'Without DLT registration, zero OTP SMS messages will be delivered to Indian mobile numbers, breaking user login and pickup verification.'
+        },
+        howToApply: [
+          'Register as a "Principal Entity" on any one Indian telecom DLT portal — e.g., Jio TrueConnect (trueconnect.jio.com) or Airtel DLT (airtel.in/business/commercial-communication).',
+          'Pay the annual TRAI DLT registration fee and get your unique Entity ID.',
+          'Register your 6-character Sender Header (e.g., "MYRIDE") and submit your exact OTP/Booking SMS templates for approval.',
+          'Link your Entity ID, Header, and Template IDs inside MSG91 / Fast2SMS / Twilio in your Node.js backend.'
+        ],
+        portals: ['trueconnect.jio.com', 'airtel.in/business'],
+        cost: '₹5,900/year (TRAI DLT fee) + ~₹0.20–₹0.25 per SMS',
+        timeline: '2 – 5 working days',
+        documents: [
+          'Company PAN & GST Certificate',
+          'Letter of Authorization (LOA) on Company Letterhead',
+          'Authorized Signatory Aadhaar/PAN'
+        ]
+      },
+      '4A': {
+        id: '4A',
+        stage: 'Stage 4 • Safety, Data & Launch',
+        title: 'Safety & SOS Compliance',
+        badge: 'Mandatory for All',
+        badgeColor: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        summary: '24x7 emergency SOS response desk, driver police/KYC verification, live GPS sharing, and number masking for passenger safety.',
+        tags: ['all', 'carpool', 'cab'],
+        whatWhy: {
+          explanation: 'Both MoRTH Aggregator Guidelines and state transport departments mandate strict passenger safety mechanisms: an in-app SOS button connected to a 24x7 control room (and local police helpline 112), live trip-sharing links for family, masked phone numbers, and verified driver identity (Aadhaar + DL + Police Verification for commercial drivers).',
+          risk: 'Any safety incident without an active SOS log, verified driver KYC, or GPS trail can result in criminal negligence liability and immediate platform suspension.'
+        },
+        howToApply: [
+          'Implement the 1-tap SOS Panic Button in React Native & Web that emits a real-time Socket.io alert to your Admin Support Desk and offers 1-tap dial to 112 (ERSS India).',
+          'Set up a dedicated 24x7 support phone number / WhatsApp escalation line staffed by your operations team.',
+          'Require Commercial Cab drivers to upload Police Clearance / Verification Certificate (available via State Police Citizen Portals like appolice.gov.in / tspolice.gov.in).',
+          'Store trip GPS logs and Boarding OTP timestamps securely for at least 90–180 days for dispute/law-enforcement audits.'
+        ],
+        portals: ['appolice.gov.in', 'tspolice.gov.in'],
+        cost: '₹500 – ₹1,000 per driver police verification (paid by driver or platform)',
+        timeline: '7 – 15 days for driver verification',
+        documents: [
+          'In-App SOS & 112 Integration Proof',
+          'Driver Aadhaar, DL, Live Selfie & Police Verification Certificate',
+          '24x7 Support Helpline Number & Escalation SOP'
+        ]
+      },
+      '4B': {
+        id: '4B',
+        stage: 'Stage 4 • Safety, Data & Launch',
+        title: 'DPDP Act 2023, Terms & Startup India',
+        badge: 'Mandatory + Benefits',
+        badgeColor: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        summary: 'Data privacy compliance for storing Aadhaar/DL/Selfie KYC under India\'s DPDP Act, Grievance Officer appointment, and DPIIT Startup recognition.',
+        tags: ['all', 'carpool', 'cab', 'payments'],
+        whatWhy: {
+          explanation: 'Because your platform collects sensitive personal data (Aadhaar/Govt ID, Driving License, Live Selfies, and continuous GPS location), you must comply with India\'s Digital Personal Data Protection (DPDP) Act, 2023: explicit user consent, encrypted storage (Cloudflare R2/S3 in India region), data deletion requests, and a published Grievance Officer. Registering with Startup India (DPIIT) also unlocks tax holidays and easier government compliance.',
+          risk: 'Storing unencrypted KYC images or lacking a DPDP-compliant Privacy Policy and Grievance Officer can attract steep data protection penalties and Google Play / Apple App Store rejections.'
+        },
+        howToApply: [
+          'Draft lawyer-reviewed Terms of Service (explicitly defining your platform as a technology intermediary, not the vehicle owner), Privacy Policy, and Cancellation/Refund Policy.',
+          'Appoint a Grievance Officer (can be a founder initially) and display their name, email, and response SLA (24–48 hrs) in the app & website footer.',
+          'Store all KYC files in private, encrypted India-region cloud buckets (e.g., AWS Mumbai ap-south-1 or Cloudflare R2) with signed URLs.',
+          'Register your Pvt Ltd/LLP on Startup India (startupindia.gov.in) for free DPIIT Recognition to access startup benefits.'
+        ],
+        portals: ['startupindia.gov.in', 'meity.gov.in'],
+        cost: '₹0 for DPIIT Startup India • ₹5,000 – ₹15,000 for lawyer-drafted Terms/Privacy Policy',
+        timeline: '2 – 5 days (DPIIT) • 1 week (Legal Docs)',
+        documents: [
+          'Company COI & Brief Pitch Deck (for DPIIT)',
+          'Terms of Service, Privacy Policy & Refund Policy',
+          'Grievance Officer Contact Details'
+        ]
+      }
+    };
+
+    let activeBlockId = '2A';
+    let activeFilter = 'all';
+
+    const inspectorEl = document.getElementById('inspector-panel');
+    const blockButtons = document.querySelectorAll('.compliance-block');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderInspector(blockId) {
+      const data = complianceData[blockId];
+      if (!data) return;
+
+      const stepsHtml = data.howToApply
+        .map(
+          (step, idx) => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+            <span class="w-5 h-5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span>${step}</span>
+          </li>`
+        )
+        .join('');
+
+      const portalsHtml = data.portals
+        .map(
+          (portal) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111114] border border-[#2a2a33] text-[11px] font-mono text-blue-300">
+            <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+            ${portal}
+          </span>`
+        )
+        .join('');
+
+      const docsHtml = data.documents
+        .map(
+          (doc) => `
+          <li class="flex items-start gap-2 text-xs text-zinc-300 leading-relaxed">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>${doc}</span>
+          </li>`
+        )
+        .join('');
+
+      inspectorEl.innerHTML = `
+        <div class="inspector-animate">
+          <!-- Inspector Header -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b border-[#242429]">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1">${data.stage}</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-medium text-white">${data.title}</h2>
+              <p class="text-sm text-zinc-400 mt-1.5 max-w-3xl">${data.summary}</p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-mono border ${data.badgeColor}">
+                ${data.badge}
+              </span>
+            </div>
+          </div>
+
+          <!-- 3-Column Detailed Cards -->
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+            <!-- Card 1: WHAT & WHY IT'S NEEDED -->
+            <div class="bg-[#1a1a1e] border border-[#282830] rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-3">
+                  1. What &amp; Why It's Needed
+                </h3>
+                <p class="text-xs sm:text-[13px] text-zinc-200 leading-relaxed">
+                  ${data.whatWhy.explanation}
+                </p>
+              </div>
+              <div class="mt-4 pt-3.5 border-t border-[#27272f]">
+                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl p-3">
+                  <p class="text-[10px] font-mono uppercase tracking-wider text-rose-300 mb-1">Risk of Skipping</p>
+                  <p class="text-xs text-rose-200/90 leading-relaxed">${data.whatWhy.risk}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: HOW TO APPLY (STEP-BY-STEP) -->
+            <div class="bg-[#1a1a1e] border border-[#282830] rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-3">
+                  2. How to Apply (Step-by-Step)
+                </h3>
+                <ol class="space-y-3">
+                  ${stepsHtml}
+                </ol>
+              </div>
+              <div class="mt-4 pt-3.5 border-t border-[#27272f]">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Official Portals</p>
+                <div class="flex flex-wrap gap-2">
+                  ${portalsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: COST, TIMELINE & DOCUMENTS -->
+            <div class="bg-[#1a1a1e] border border-[#282830] rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-3">
+                  3. Cost, Timeline &amp; Documents
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 mb-4">
+                  <div class="bg-[#121215] border border-[#26262e] rounded-xl p-3">
+                    <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Estimated Cost (INR)</p>
+                    <p class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5">${data.cost}</p>
+                  </div>
+                  <div class="bg-[#121215] border border-[#26262e] rounded-xl p-3">
+                    <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Processing Timeline</p>
+                    <p class="text-xs sm:text-sm font-semibold text-blue-300 mt-0.5">${data.timeline}</p>
+                  </div>
+                </div>
+
+                <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Required Documents</p>
+                <ul class="space-y-2">
+                  ${docsHtml}
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSelection(blockId) {
+      activeBlockId = blockId;
+      blockButtons.forEach((btn) => {
+        if (btn.dataset.block === blockId) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+      renderInspector(blockId);
+    }
+
+    function applyFilter(filterKey) {
+      activeFilter = filterKey;
+
+      // Update filter pill styles
+      filterButtons.forEach((btn) => {
+        if (btn.dataset.filter === filterKey) {
+          btn.classList.remove('bg-[#1a1a1e]', 'border-[#2b2b33]', 'text-zinc-300');
+          btn.classList.add('bg-blue-600/20', 'border-blue-500/70', 'text-blue-200');
+        } else {
+          btn.classList.remove('bg-blue-600/20', 'border-blue-500/70', 'text-blue-200');
+          btn.classList.add('bg-[#1a1a1e]', 'border-[#2b2b33]', 'text-zinc-300');
+        }
+      });
+
+      // Dim non-relevant blocks
+      blockButtons.forEach((btn) => {
+        const block = complianceData[btn.dataset.block];
+        if (filterKey === 'all' || (block && block.tags.includes(filterKey))) {
+          btn.classList.remove('is-dimmed');
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    // Event Listeners
+    blockButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        updateSelection(btn.dataset.block);
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter);
+      });
+    });
+
+    // Initialize default state (Block 2A selected)
+    updateSelection('2A');
+  </script>
+</body>
+</html>
